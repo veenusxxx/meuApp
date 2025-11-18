@@ -1,0 +1,54 @@
+<div class="config-container">
+  <!-- Perfil -->
+  <div class="perfil-card">
+    <div class="perfil-info">
+      <div class="avatar">
+        <fa-icon [icon]="faUser"></fa-icon>
+      </div>
+      <div>
+        <h2>João Silva</h2>
+        <p>joao.silva@email.com</p>
+      </div>
+    </div>
+    <button class="editar-btn" (click)="editarPerfil()">Editar Perfil</button>
+  </div>
+
+  <!-- Seção Geral -->
+  <div class="geral-card">
+    <div class="secao-header">
+      <div class="icon pink">
+        <fa-icon [icon]="faBell"></fa-icon>
+      </div>
+      <h3>Geral</h3>
+    </div>
+
+    <!-- Notificações Push -->
+    <div class="item">
+      <div class="texto">
+        <h4>Notificações Push</h4>
+        <p>Receba alertas sobre suas finanças</p>
+      </div>
+      <ion-toggle [(ngModel)]="notificacoesPush" ></ion-toggle>
+    </div>
+
+    <!-- Alertas por Email -->
+    <div class="item">
+      <div class="texto">
+        <h4>Alertas por Email</h4>
+        <p>Resumos semanais e mensais</p>
+      </div>
+      <ion-toggle [(ngModel)]="alertasEmail"  ></ion-toggle>
+    </div>
+
+    <!-- Idioma -->
+    <div class="item">
+      <div class="texto">
+        <h4>Idioma</h4>
+        <p>{{ idioma }}</p>
+      </div>
+      <div class="icon">
+        <fa-icon [icon]="faGlobe"></fa-icon>
+      </div>
+    </div>
+  </div>
+</div>

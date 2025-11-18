@@ -1,0 +1,103 @@
+<div class="metas-container">
+  <!-- Cabeçalho -->
+  <header class="metas-header">
+    <div>
+      <h1>Minhas Metas</h1>
+      <p>Acompanhe o progresso dos seus objetivos financeiros</p>
+    </div>
+    <button class="nova-meta-btn">
+      <fa-icon [icon]="faPlus"></fa-icon> Nova Meta
+    </button>
+  </header>
+
+  <!-- Cards de Resumo -->
+  <div class="resumo-container">
+    <div class="resumo-card">
+      <div class="icon pink">
+        <fa-icon [icon]="faBullseye"></fa-icon>
+      </div>
+      <p>Total de Metas</p>
+      <h2>{{ metas.length }}</h2>
+    </div>
+
+    <div class="resumo-card">
+      <div class="icon gray">
+        <fa-icon [icon]="faChartLine"></fa-icon>
+      </div>
+      <p>Progresso Médio</p>
+      <h2>{{ progressoMedio }}%</h2>
+    </div>
+
+    <div class="resumo-card">
+      <div class="icon pink">
+        <fa-icon [icon]="faPiggyBank"></fa-icon>
+      </div>
+      <p>Economizado</p>
+      <h2>R$ {{ totalEconomizado | number:'1.0-0' }}</h2>
+    </div>
+
+    <div class="resumo-card">
+      <div class="icon gray">
+        <fa-icon [icon]="faFlagCheckered"></fa-icon>
+      </div>
+      <p>Meta Total</p>
+      <h2>R$ {{ totalMeta | number:'1.0-0' }}</h2>
+    </div>
+  </div>
+
+  <!-- Lista de Metas -->
+  <div class="metas-lista">
+    <div class="meta-card" *ngFor="let meta of metas">
+      <div class="meta-header">
+        <div class="meta-info">
+          <div class="meta-icon">
+            <fa-icon [icon]="faBullseye"></fa-icon>
+          </div>
+          <div>
+            <h3>{{ meta.nome }}</h3>
+            <span>{{ meta.categoria }}</span>
+          </div>
+        </div>
+        <div class="meta-actions">
+          <button class="edit">
+            <fa-icon [icon]="faPen"></fa-icon>
+          </button>
+          <button class="delete">
+            <fa-icon [icon]="faTrash"></fa-icon>
+          </button>
+        </div>
+      </div>
+
+      <p class="progresso-label">Progresso</p>
+      <div class="progresso-barra">
+        <div class="progresso-preenchido" [style.width.%]="meta.progresso"></div>
+      </div>
+      <p class="progresso-valor">{{ meta.progresso }}%</p>
+
+      <div class="meta-valores">
+        <div>
+          <p>Atual</p>
+          <h3>R$ {{ meta.atual | number:'1.0-0' }}</h3>
+        </div>
+        <div>
+          <p>Meta</p>
+          <h3>R$ {{ meta.meta | number:'1.0-0' }}</h3>
+        </div>
+      </div>
+
+      <div class="meta-footer">
+        <div class="meta-data">
+          <fa-icon [icon]="faCalendarAlt"></fa-icon>
+          {{ meta.data | date:'dd \'de\' MMMM \'de\' yyyy' }}
+        </div>
+        <div class="meta-status" [class.expirado]="meta.expirado">
+          {{ meta.expirado ? 'Prazo expirado' : meta.diasRestantes + ' dias restantes' }}
+        </div>
+      </div>
+
+      <button class="adicionar-btn">
+        <fa-icon [icon]="faPlus"></fa-icon> Adicionar Valor
+      </button>
+    </div>
+  </div>
+</div>

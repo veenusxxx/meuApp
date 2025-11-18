@@ -1,3 +1,19 @@
 <ion-app>
-  <ion-router-outlet></ion-router-outlet>
+  <ion-menu side="start" contentId="main-content">
+    <ion-content class="menu-content">
+      <div class="menu-header">
+         <img src="assets/icon/poupe.svg" alt="Ícone Poupe" class="header-icon" />
+        <h2>POUPE</h2>
+      </div>
+
+      <ion-list lines="none">
+        <ion-item *ngFor="let item of menuItems" [routerLink]="item.route" class="menu-item">
+          <fa-icon [icon]="item.faicon" slot="start"></fa-icon>
+          {{ item.label }}
+        </ion-item>
+      </ion-list>
+    </ion-content>
+  </ion-menu>
+
+  <router-outlet id="main-content"></router-outlet>
 </ion-app>

@@ -1,0 +1,65 @@
+<div class="educacao-container">
+
+  <div class="educacao-header">
+    <h1>Educação Financeira</h1>
+    <p>Aprenda a cuidar melhor do seu dinheiro com artigos e vídeos educativos</p>
+  </div>
+
+  <!-- SEÇÃO DE ARTIGOS -->
+  <section class="artigos">
+    <div class="titulo-secao">
+      <fa-icon [icon]="faNewspaper"></fa-icon>
+      <h2>Artigos em Destaque</h2>
+    </div>
+
+    <div class="cards-container">
+      <div class="card" *ngFor="let artigo of artigos" (click)="abrirLink(artigo.link)">
+        <div class="card-topo">
+          <span class="categoria">{{ artigo.categoria }}</span>
+          <span class="tempo">{{ artigo.tempo }}</span>
+        </div>
+        <h3>{{ artigo.titulo }}</h3>
+        <p>{{ artigo.descricao }}</p>
+        <span class="ler-mais">Ler mais →</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO DE VÍDEOS -->
+  <section class="videos">
+    <div class="titulo-secao">
+      <fa-icon [icon]="faCirclePlay"></fa-icon>
+      <h2>Vídeos Recomendados</h2>
+    </div>
+
+    <div class="cards-container">
+      <div class="card-video" *ngFor="let video of videos" (click)="abrirLink(video.link)">
+        <div class="thumb">
+          <img [src]="video.thumb" [alt]="video.titulo" />
+          <span class="duracao">{{ video.duracao }}</span>
+        </div>
+        <h3>{{ video.titulo }}</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO DE DICAS RÁPIDAS -->
+  <section class="dicas">
+    <div class="dicas-container">
+      <div class="dicas-header">
+        <div class="icon pink">
+          <fa-icon [icon]="faLightbulb"></fa-icon>
+        </div>
+        <h2>Dicas Rápidas</h2>
+      </div>
+
+      <div class="dicas-grid">
+        <div class="dica-card" *ngFor="let dica of dicas">
+          <div class="numero">{{ dica.numero }}</div>
+          <p>{{ dica.texto }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>

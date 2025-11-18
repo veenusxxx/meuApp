@@ -1,20 +1,74 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<div class="home-container">
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <div class="home-header">
+    <h1>Dashboard</h1>
+    <p>Bem-vindo ao seu painel financeiro</p>
   </div>
-</ion-content>
+
+  <div class="card total">
+    <p class="label">Saldo Total</p>
+
+    <div class="saldo-visual">
+      <h2 class="value">
+        {{ mostrarSaldo ? (saldoTotal | currency:'BRL':'symbol':'1.2-2') : '••••••••' }}
+      </h2>
+
+      <button class="btn-olho" (click)="toggleSaldo()" aria-label="Mostrar/ocultar saldo">
+        <fa-icon [icon]="mostrarSaldo ? faEye : faEyeSlash"></fa-icon>
+      </button>
+    </div>
+
+    <div class="card-row">
+      <div class="card receita">
+        <div class="card-header">
+          <p class="label">Receita</p>
+          <fa-icon [icon]="faCircleUp" class="icon-receita"></fa-icon>
+        </div>
+        <h3 class="value">{{ receitaMes | currency:'BRL':'symbol':'1.2-2' }}</h3>
+      </div>
+
+      <div class="card despesa">
+        <div class="card-header">
+          <p class="label">Despesas</p>
+          <fa-icon [icon]="faCircleDown" class="icon-despesa"></fa-icon>
+        </div>
+        <h3 class="value">{{ despesaMes | currency:'BRL':'symbol':'1.2-2' }}</h3>
+      </div>
+    </div>
+  </div> 
+
+<div class="cards-inferiores">
+
+  <ion-card class="card-grafico">
+    <ion-card-header>
+      <ion-card-title>Gastos Mensais</ion-card-title>
+      <p>Últimos 9 meses</p>
+    </ion-card-header>
+    <ion-card-content>
+      <canvas id="graficoGastos"></canvas>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card class="card-transacoes">
+    <ion-card-header>
+      <ion-title>Transações Recentes</ion-title>
+      <p>Últimas movimentações</p>
+    </ion-card-header>
+
+    <ion-card-content>
+      <div class="transacao" *ngFor="let t of transacoes">
+        <div class="transacao-icon">
+          <fa-icon [icon]="t.icone"></fa-icon>
+        </div>
+        <div class="transacao-info">
+          <p class="titulo">{{ t.nome }}</p>
+          <p class="categoria">{{ t.categoria }}</p>
+        </div>
+        <div class="transacao-valor">
+          <p class="valor">-{{ t.valor | currency:'BRL':'symbol':'1.2-2' }}</p>
+          <p class="data">{{ t.data }}</p>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+</div>

@@ -1,0 +1,66 @@
+/* Remove padding e margens automáticas */
+.menu-content {
+  --padding-top: 0;
+  --padding-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background-color: #ffffff; /* tudo branco */
+}
+
+/* Cabeçalho do menu */
+.menu-header {
+  text-align: center;
+  padding: 1px 0 1px;
+  font-family: "Geist Sans", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  color: #fcbfd4;
+  display: flex;
+  margin-right: 300px;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #e9edf6;
+}
+
+/* Remove margens e espaçamentos do ion-list */
+ion-list {
+  margin: 0;
+  padding: 0;
+}
+
+/* Estilo dos botões do menu */
+.menu-item {
+  --background: transparent;
+  --border-width: 0;
+  margin: 4px 10px;
+  border-radius: 10px;
+  font-family: "Geist Sans", sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  color: #2d2d2d;
+  transition: background 0.2s ease;
+}
+
+/* Efeito hover */
+.menu-item:hover {
+  --background: #fdeef5;
+}
+
+/* Ícones */
+fa-icon {
+  color: #fcbfd4;
+  font-size: 18px;
+  margin-right: 10px;
+}
+.header-icon {
+  width: 120px;
+  height: 120px;
+  margin-top: 25px;
+  margin-left: 200px;
+  margin-right: -30px;
+
+}
+ion-menu {
+  --background: transparent;
+}

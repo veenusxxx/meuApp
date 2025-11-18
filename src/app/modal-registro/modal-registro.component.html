@@ -1,0 +1,68 @@
+<div class="overlay"></div>
+
+<div class="modal-container">
+  <ion-card class="modal-card">
+    <ion-card-content>
+<div class="close-btn" (click)="fechar()">
+  ✕
+</div>
+      <!-- VALOR -->
+      <div class="form-group">
+        <label>
+          <fa-icon [icon]="faDollarSign"></fa-icon>
+          Valor
+        </label>
+        <div class="input-wrapper">
+          <span class="prefix">R$</span>
+          <input type="number" placeholder="0,00">
+        </div>
+      </div>
+
+      <!-- CATEGORIA -->
+      <div class="form-group">
+        <label>
+          <fa-icon [icon]="faTag"></fa-icon>
+          Categoria
+        </label>
+        <select>
+          <option>Selecione uma categoria</option>
+        </select>
+      </div>
+
+      <!-- DATA -->
+      <div class="form-group">
+        <label>
+          <fa-icon [icon]="faCalendar"></fa-icon>
+          Data
+        </label>
+        <input type="date">
+      </div>
+
+      <!-- PAGAMENTO -->
+      <div class="form-group">
+        <label>
+          <fa-icon [icon]="faWallet"></fa-icon>
+          Forma de Pagamento
+        </label>
+        <select>
+          <option>Selecione a forma de pagamento</option>
+        </select>
+      </div>
+
+      <!-- DESCRIÇÃO -->
+      <div class="form-group">
+        <label>
+          <fa-icon [icon]="faFileLines"></fa-icon>
+          Descrição (opcional)
+        </label>
+        <textarea placeholder="Adicione detalhes sobre este gasto..."></textarea>
+      </div>
+
+      <!-- BOTÃO -->
+     <button class="btn-salvar">
+  <fa-icon [icon]="faWallet" style="color: white;"></fa-icon>
+  Salvar Gasto
+</button>
+    </ion-card-content>
+  </ion-card>
+</div>
