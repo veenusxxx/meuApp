@@ -16,12 +16,9 @@ import {
 import { addIcons } from 'ionicons';
 import { logoIonic } from 'ionicons/icons';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { library } from '@fortawesome/fontawesome-svg-core';
-import { fas } from '@fortawesome/free-solid-svg-icons';
 import { far } from '@fortawesome/free-regular-svg-icons';
-// import { fab } from '@fortawesome/free-brands-svg-icons';
 
-//fas = solid, far = regular, fab = brands
+
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
@@ -50,7 +47,7 @@ export class AppComponent {
   }
   menuItems = [
     { label: 'Home', route: '/home', faicon: far['faHouse'] },
-    { label: 'Registrar Gastos', route: '/gastos', faicon: far['faSquarePlus'] },
+    { label: 'Transações', route: '/gastos', faicon: far['faSquarePlus'] },
     { label: 'Metas', route: '/metas', faicon: far['faStar']},
     { label: 'Educação Financeira', route: '/educacao', faicon: far['faPenToSquare']  },
     { label: 'Configurações', route: '/configuracoes', faicon: far['faSun']  },

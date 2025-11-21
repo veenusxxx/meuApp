@@ -1,10 +1,9 @@
-import { Component, AfterViewInit } from '@angular/core';
+import { Component, AfterViewInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IonicModule } from '@ionic/angular';
-import { faEye, faEyeSlash, faCircleUp, faCircleDown } from '@fortawesome/free-solid-svg-icons';
+import { faEye, faEyeSlash, faCircleUp, faCircleDown, faUtensils } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { Chart, registerables } from 'chart.js';
-import { faUtensils, faBolt, faMobile, faHome, faMugSaucer } from '@fortawesome/free-solid-svg-icons';
 
 Chart.register(...registerables);
 
@@ -15,39 +14,59 @@ Chart.register(...registerables);
   templateUrl: './home.page.html',
   styleUrls: ['./home.page.scss'],
 })
-export class HomePage implements AfterViewInit {
+export class HomePage implements AfterViewInit, OnDestroy {
+
   faEye = faEye;
   faEyeSlash = faEyeSlash;
   faCircleUp = faCircleUp;
   faCircleDown = faCircleDown;
+  faUtensils = faUtensils;
 
-  // Valores
-  saldoTotal = 12500.75;
-  receitaMes = 8000.50;
-  despesaMes = 4500.25;
+  saldoTotal = 0;
+  receitaMes = 0;
+  despesaMes = 0;
 
- transacoes = [
-    { nome: 'Supermercado', categoria: 'Alimentação', valor: 234.50, data: '28 Set', icone: faUtensils },
-    { nome: 'Café da Manhã', categoria: 'Alimentação', valor: 45.00, data: '28 Set', icone: faMugSaucer },
-    { nome: 'Conta de Luz', categoria: 'Utilidades', valor: 189.32, data: '27 Set', icone: faBolt },
-    { nome: 'Plano de Celular', categoria: 'Telecomunicações', valor: 99.90, data: '26 Set', icone: faMobile },
-    { nome: 'Aluguel', categoria: 'Moradia', valor: 1850.00, data: '25 Set', icone: faHome },
-  ];
+  transacoes: any[] = [];
 
-  // controle do olho (mostrar/ocultar)
-  mostrarSaldo: boolean = true;
+  mostrarSaldo = true;
+
+  private transacoesUpdatedHandler = (event: any) => this.carregarTransacoes();
 
   toggleSaldo() {
     this.mostrarSaldo = !this.mostrarSaldo;
   }
 
   ngAfterViewInit() {
+    this.carregarTransacoes();
+    window.addEventListener('transacoesUpdated', this.transacoesUpdatedHandler);
     setTimeout(() => this.renderizarGrafico(), 200);
+  }
+
+  ngOnDestroy() {
+    window.removeEventListener('transacoesUpdated', this.transacoesUpdatedHandler);
+  }
+
+  carregarTransacoes() {
+    const raw = JSON.parse(localStorage.getItem('transacoes') || '[]') || [];
+    this.transacoes = raw.map((t: any) => ({
+      ...t,
+      valor: Number(t.valor) || 0,
+      tipo: t.tipo || (t.valor < 0 ? 'saida' : 'entrada')
+    }));
+    this.receitaMes = this.transacoes
+      .filter(t => t.tipo === 'entrada' || t.valor > 0)
+      .reduce((total, t) => total + (t.valor > 0 ? t.valor : 0), 0);
+
+    this.despesaMes = this.transacoes
+      .filter(t => t.tipo === 'saida' || t.valor < 0)
+      .reduce((total, t) => total + (t.valor < 0 ? Math.abs(t.valor) : 0), 0);
+
+    this.saldoTotal = this.receitaMes - this.despesaMes;
   }
 
   renderizarGrafico() {
     const canvas = document.getElementById('graficoGastos') as HTMLCanvasElement;
-    if (!canvas) return; // evita erro caso o elemento ainda não exista
+    if (!canvas) return;
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -69,18 +88,10 @@ export class HomePage implements AfterViewInit {
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false },
-        },
+        plugins: { legend: { display: false } },
         scales: {
-          x: {
-            grid: { display: false },
-          },
-          y: {
-            beginAtZero: true,
-            grid: { color: '#f1f1f1' },
-            ticks: { color: '#666' },
-          },
+          x: { grid: { display: false } },
+          y: { beginAtZero: true, grid: { color: '#f1f1f1' }, ticks: { color: '#666' } },
         },
       },
     });

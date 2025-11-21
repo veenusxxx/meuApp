@@ -1,4 +1,3 @@
-/* FUNDO ESCURO */
 .overlay {
   position: fixed;
   top: 0;
@@ -9,7 +8,6 @@
   z-index: 999;
 }
 
-/* CONTAINER DO MODAL */
 .modal-container {
   position: fixed;
   top: 50%;
@@ -20,15 +18,11 @@
   z-index: 1000;
 }
 
-/* CARD */
 .modal-card {
   border-radius: 25px;
   padding: 20px;
 }
 
-/* FORM GROUP */
-
-  /* Garante que o modal fique centralizado */
 .modal-container {
   position: fixed;
   top: 50%;
@@ -39,7 +33,6 @@
   z-index: 9999;
 }
 
-/* Botão X */
 .close-btn {
   font-size: 22px;
   font-weight: bold;
@@ -48,14 +41,12 @@
   margin-bottom: 10px;
 }
 
-/* Form groups */
 .form-group {
   margin-bottom: 18px;
   display: flex;
   flex-direction: column;
 }
 
-/* Texto das labels */
 .form-group label {
   font-weight: 500;
   margin-bottom: 6px;
@@ -78,13 +69,11 @@
   background: #fcdeec;
 }
 
-/* Ajusta o textarea */
 .form-group textarea {
   resize: none;
   min-height: 80px;
 }
 
-/* Wrapper do campo com prefixo R$ */
 .input-wrapper {
   display: flex;
   align-items: center;
@@ -108,12 +97,10 @@
   padding-left: 10px;
 }
 
-
 .btn-salvar:hover {
   opacity: 0.9;
 }
 
-/* BOTÃO */
 .btn-salvar {
   width: 100%;
   background: #f6b1d7;
@@ -127,7 +114,6 @@
   justify-content: center;
   gap: 8px;
 }
-
 
 .close-btn {
   position: absolute;

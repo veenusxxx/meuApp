@@ -1,0 +1,96 @@
+<div class="nova-meta-container">
+  <header class="meta-header">
+    <div class="top-row">
+      <fa-icon [icon]="faArrowLeft" class="back-icon" (click)="voltar()"></fa-icon>
+    </div>
+    <div>
+      <h1>{{ editando ? 'Editar Meta' : 'Nova Meta' }}</h1>
+      <p>{{ editando ? 'Atualize seu objetivo financeiro' : 'Defina um novo objetivo financeiro' }}</p>
+    </div>
+  </header>
+  <div class="cards-container">
+    <div class="card">
+      <div class="section-title">
+        <div class="icon-wrapper-1">
+          <fa-icon [icon]="faBullseye"></fa-icon>
+        </div>
+        <h2>Detalhes da Meta</h2>
+      </div>
+      <hr />
+      <div class="form-group">
+        <label>Nome da Meta</label>
+        <input 
+          type="text" 
+          placeholder="Ex: Viagem para Paris" 
+          [(ngModel)]="meta.nome"
+        >
+      </div>
+      <div class="row">
+        <div class="form-group half">
+          <label>Valor Alvo</label>
+          <div class="input-wrapper">
+            <span class="prefix">$</span>
+            <input 
+              type="number" 
+              placeholder="0,00" 
+              [(ngModel)]="meta.valorAlvo"
+            >
+          </div>
+        </div>
+        <div class="form-group half">
+          <label>Valor Atual</label>
+          <div class="input-wrapper">
+            <span class="prefix">$</span>
+            <input 
+              type="number" 
+              placeholder="0,00" 
+              [(ngModel)]="meta.valorInicial"
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+
+      <div class="section-title">
+        <div class="icon-wrapper">
+          <fa-icon [icon]="faCalendar"></fa-icon>
+        </div>
+        <h2>Planejamento</h2>
+      </div>
+      <hr />
+      <div class="row">
+        <div class="form-group half">
+          <label>Data Limite</label>
+          <input 
+            type="date" 
+            [(ngModel)]="meta.dataLimite"
+          >
+        </div>
+        <div class="form-group half">
+          <label>Categoria</label>
+          <select [(ngModel)]="meta.categoria">
+            <option value="">Selecione uma categoria</option>
+            <option value="Viagem">Viagem</option>
+            <option value="Casa">Casa</option>
+            <option value="Carro">Carro</option>
+            <option value="Segurança">Segurança</option>
+            <option value="Lazer">Lazer</option>
+            <option value="Outros">Outros</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Descrição (Opcional)</label>
+        <textarea 
+          placeholder="Detalhes sobre seu objetivo..." 
+          [(ngModel)]="meta.descricao"
+        ></textarea>
+      </div>
+    </div>
+  </div>
+  <button class="btn-criar" (click)="salvar()">
+    <fa-icon [icon]="faPlus" class="icon-branco"></fa-icon>
+    {{ editando ? 'Salvar Alterações' : 'Criar Meta' }}
+  </button>
+</div>

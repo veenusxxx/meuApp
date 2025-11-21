@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IonicModule } from '@ionic/angular'; // ✅ Necessário se usar Ion components
-import { FontAwesomeModule } from '@fortawesome/angular-fontawesome'; // ✅ Para usar <fa-icon>
+import { IonicModule } from '@ionic/angular'; 
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome'; 
 import { faCirclePlay, faNewspaper, faLightbulb } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
@@ -13,12 +13,10 @@ import { faCirclePlay, faNewspaper, faLightbulb } from '@fortawesome/free-solid-
 })
 export class EducacaoPage implements OnInit {
 
-  // ÍCONES
   faCirclePlay = faCirclePlay;
   faNewspaper = faNewspaper;
   faLightbulb = faLightbulb;
 
-  // ARTIGOS
   artigos = [
     {
       categoria: 'Planejamento',
@@ -41,9 +39,15 @@ export class EducacaoPage implements OnInit {
       descricao: 'Aprenda a montar uma reserva financeira segura para emergências.',
       link: 'https://seusite.com/artigo3',
     },
+    {
+      categoria: 'Economia',
+      tempo: '5 min',
+      titulo: 'Como criar um fundo de emergência eficiente',
+      descricao: 'Aprenda a montar uma reserva financeira segura para emergências.',
+      link: 'https://seusite.com/artigo3',
+    },
   ];
 
-  // VÍDEOS
   videos = [
     {
       titulo: 'Como criar um orçamento mensal',
@@ -63,9 +67,14 @@ export class EducacaoPage implements OnInit {
       duracao: '12:45',
       link: 'https://www.youtube.com/watch?v=zzzzzzzzz',
     },
+    {
+      titulo: 'Como economizar dinheiro',
+      thumb:'https://static.vecteezy.com/ti/vetor-gratis/p1/12617296-lideranca-3d-para-uma-nova-ideia-bem-sucedida-excelente-grafico-de-negocios-de-investimento-em-segundo-plano-solucao-criativa-de-investimento-com-moeda-de-dinheiro-e-conceito-de-grafico-renderizacao-de-financas-de-3d-em-fundo-rosa-vetor.jpg',
+      duracao: '12:45',
+      link: 'https://www.youtube.com/watch?v=zzzzzzzzz',
+    },
   ];
-
-  // DICAS
+  
   dicas = [
     { numero: 1, texto: 'Guarde pelo menos 10% da sua renda mensal' },
     { numero: 2, texto: 'Evite compras por impulso, espere 24h antes de decidir' },

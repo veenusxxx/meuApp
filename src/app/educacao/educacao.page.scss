@@ -53,9 +53,9 @@
   }
 
   fa-icon {
-    color: #ffffff;           // ícone rosa forte
+    color: #ffffff;         
     font-size: 2.2rem;
-    background: #c5c3e7;        // fundo suave rosado
+    background: #c5c3e7;        
     border-radius: 18px;  
     margin-top: 25px;
     padding: 10px;  
@@ -63,8 +63,6 @@
     align-items: center;
   }
 
-
-/* Cards gerais */
 .cards-container {
   display: grid;
   gap: 1.5rem;
@@ -74,7 +72,6 @@
   }
 }
 
-/* Card de artigo */
 .card {
   background: #fff;
   border-radius: 20px;
@@ -125,8 +122,7 @@
     font-size: 0.9rem;
   }
 }
- 
-/* Card de vídeo */
+
 .card-video {
   background: #fff;
   border-radius: 20px;

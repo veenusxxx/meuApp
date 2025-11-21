@@ -1,49 +1,55 @@
 <div class="home-container">
-
   <div class="home-header">
-    <h1>Registrar Gastos</h1>
-    <p>Adicione um novo gasto e mantenha suas finanças organizadas</p>
+    <h1>Transações</h1>
+    <p>Adicione uma nova movimentação e mantenha suas finanças organizadas</p>
   </div>
-  <div>
-  </div>
- <ion-card class="card-transacoes"></ion-card>
 
-    <div class="card total">
+  <ion-card class="card-transacoes"></ion-card>
+
+  <div class="card total">
     <h3>Transações Recentes</h3>
-      <button (click)="abrirModal()" class="btn-novo-registro">
-  + Novo Registro
-</button>
+
+    <button (click)="abrirModal()" class="btn-novo-registro">
+      + Novo Registro
+    </button>
+
     <ion-card-content>
+
       <div class="transacao" *ngFor="let t of transacoes">
+
         <div class="transacao-icon">
           <fa-icon [icon]="t.icone"></fa-icon>
         </div>
+
         <div class="transacao-info">
           <p class="titulo">{{ t.nome }}</p>
           <p class="categoria">{{ t.categoria }}</p>
         </div>
+
         <div class="transacao-valor">
-          <p class="valor">-{{ t.valor | currency:'BRL':'symbol':'1.2-2' }}</p>
+
+          <p class="valor">
+            {{ t.valor | currency:'BRL':'symbol':'1.2-2' }}
+          </p>
+
           <p class="data">{{ t.data }}</p>
+
+
+          <p class="formaPagamento">{{ t.formaPagamento }}</p>
+
         </div>
+
+        <button (click)="excluirTransacao(t)" class="btn-excluir">
+          <fa-icon [icon]="faTrash"></fa-icon>
+        </button>
+
       </div>
+
+
     </ion-card-content>
   </div>
 
-  </div>
-<!-- OVERLAY DO MODAL -->
-<div 
-  class="overlay" 
-  *ngIf="mostrarModal" 
-  (click)="fecharModal()">
 </div>
 
-<!-- COMPONENTE DO MODAL -->
-<app-modal-registro 
-  *ngIf="mostrarModal">
-</app-modal-registro>
-
-<app-modal-registro 
-  *ngIf="mostrarModal"
-  (fecharModal)="fecharModal()">
+<app-modal-registro *ngIf="mostrarModal" (fecharModal)="receberNovoRegistro($event)">
 </app-modal-registro>
